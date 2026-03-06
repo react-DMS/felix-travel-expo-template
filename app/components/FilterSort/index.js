@@ -14,7 +14,7 @@ export default function FilterSort(props) {
   const cardColor = colors.card;
 
   const [sortOption, setSortOption] = useState(
-    props.sortOption.map(item => {
+    props?.sortOption?.map(item => {
       return {
         ...item,
         checked: item.value === props.sortSelected.value,
@@ -26,7 +26,7 @@ export default function FilterSort(props) {
 
   const onSelectFilter = selected => {
     setSortOption(
-      sortOption.map(item => {
+      sortOption?.map(item => {
         return {
           ...item,
           checked: item.value == selected.value,
@@ -39,7 +39,7 @@ export default function FilterSort(props) {
     setModalVisible(true);
 
     setSortOption(
-      sortOption.map(item => {
+      sortOption?.map(item => {
         return {
           ...item,
           checked: item.value === sortSelected.value,
@@ -50,7 +50,7 @@ export default function FilterSort(props) {
 
   const onApply = () => {
     const {onChangeSort} = props;
-    const sorted = sortOption.filter(item => item.checked);
+    const sorted = sortOption?.filter(item => item.checked);
     if (sorted.length > 0) {
       setSortSelected(sorted[0]);
       setModalVisible(false);
@@ -103,7 +103,7 @@ export default function FilterSort(props) {
           <View style={styles.contentSwipeDown}>
             <View style={styles.lineSwipeDown} />
           </View>
-          {sortOption.map((item, index) => (
+          {sortOption?.map((item, index) => (
             <TouchableOpacity
               style={[
                 styles.contentActionModalBottom,
